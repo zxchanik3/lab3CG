@@ -56,3 +56,5 @@ target_link_libraries(lab3 PRIVATE
         glm::glm
         opengl32
 )
+
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/models DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
