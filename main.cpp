@@ -453,9 +453,6 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
         glStencilMask(0x00);
 
-        glUniform1i(glGetUniformLocation(shaderProgram, "useTexture"), 0);
-        glUniform1i(glGetUniformLocation(shaderProgram, "isOutline"), 0);
-
         // Рендер нічного неба на задньому плані
         glDisable(GL_DEPTH_TEST);
         glUseProgram(skyShaderProgram);
@@ -465,7 +462,8 @@ int main() {
         glEnable(GL_DEPTH_TEST);
 
         glUseProgram(shaderProgram);
-        glUseProgram(shaderProgram);
+        glUniform1i(glGetUniformLocation(shaderProgram, "useTexture"), 0);
+        glUniform1i(glGetUniformLocation(shaderProgram, "isOutline"), 0);
 
         glm::mat4 model = glm::mat4(1.0f);
         model = glm::rotate(model, glm::radians(170.0f), glm::vec3(0.0f, 1.0f, 0.0f));
@@ -612,7 +610,6 @@ int main() {
         // Повертаємо стандартні стани OpenGL
         glStencilMask(0xFF);
         glStencilFunc(GL_ALWAYS, 0, 0xFF);
-        glEnable(GL_DEPTH_TEST);
         glUniform1i(glGetUniformLocation(shaderProgram, "isOutline"), 0);
 
         glfwSwapBuffers(window);
@@ -625,6 +622,11 @@ int main() {
     glDeleteBuffers(1, &strawVBO);
     glDeleteVertexArrays(1, &skyVAO);
     glDeleteProgram(skyShaderProgram);
+    glDeleteVertexArrays(1, &playerVAO);
+    glDeleteBuffers(1, &playerVBO);
+    glDeleteTextures(1, &headTex);
+    glDeleteTextures(1, &bodyTex);
+    glDeleteProgram(shaderProgram);
     glfwTerminate();
     return 0;
 }
